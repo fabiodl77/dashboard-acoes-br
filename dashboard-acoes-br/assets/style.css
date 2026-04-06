@@ -1,0 +1,45 @@
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background-color: #181825;
+}
+
+.dark-dropdown .Select-control {
+    background-color: #313244 !important;
+    border: 1px solid #45475a !important;
+    color: #cdd6f4 !important;
+}
+
+.dark-dropdown .Select-menu-outer {
+    background-color: #313244 !important;
+    border: 1px solid #45475a !important;
+}
+
+.dark-dropdown .Select-option {
+    background-color: #313244 !important;
+    color: #cdd6f4 !important;
+}
+
+.dark-dropdown .Select-option:hover,
+.dark-dropdown .Select-option.is-focused {
+    background-color: #45475a !important;
+}
+
+.dark-dropdown .Select-value-label {
+    color: #cdd6f4 !important;
+}
+
+.dark-dropdown .Select-arrow {
+    border-top-color: #cdd6f4 !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #181825;
+}
+::-webkit-scrollbar-thumb {
+    background: #45475a;
+    border-radius: 4px;
+}
