@@ -37,6 +37,35 @@ The app is split into four layers:
    - `returns_chart.py` — cumulative return comparison across selected tickers.
    - `comparison_chart.py` — normalized price (base 100) comparison.
 
+## GitHub Repository
+
+The project is hosted at **https://github.com/fabiodl77/dashboard-acoes-br**.
+
+### Auto-push on every commit
+
+A `post-commit` git hook (`.git/hooks/post-commit`) automatically runs `git push origin master` after every commit, keeping GitHub in sync. The hook requires GitHub CLI (`gh`) to be authenticated (`gh auth status`).
+
+To restore the hook after cloning or if it's missing:
+
+```bash
+cat > .git/hooks/post-commit << 'EOF'
+#!/bin/bash
+export PATH="$PATH:/c/Program Files/GitHub CLI"
+echo "Pushing to GitHub..."
+git push origin master 2>&1
+EOF
+chmod +x .git/hooks/post-commit
+```
+
+### When making changes to the project
+
+Claude Code should always commit changes after completing a task and the hook will push automatically. Workflow:
+
+```bash
+git add <files>
+git commit -m "description"   # push to GitHub happens automatically via post-commit hook
+```
+
 ## Key conventions
 
 - Tickers are keyed by short name (`"PETR4"`, `"ITUB4"`, `"VALE3"`) throughout; Yahoo Finance codes (`.SA` suffix) are only used inside `fetcher.py`.
